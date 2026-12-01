@@ -1,0 +1,4 @@
+.venv/
+*.mp4
+!media/*.mp4
+.env

@@ -1,0 +1,10 @@
+[project]
+name = "video-blur"
+version = "0.1.0"
+description = "Blur whatever you describe in a video, with the d1 decision model finding it through the Liquid API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pillow>=10.0",
+    "requests>=2.31",
+]
