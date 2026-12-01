@@ -238,7 +238,7 @@ The `paint()` function builds the blur by downscaling the frame 14×, blurring i
 
 ## Limits
 
-- **It reads the whole clip first.** Tracking looks ahead and behind in time, so the pipeline doesn't run on a live stream.
+- **It processes a finished clip.** Tracking looks ahead and behind in time, so the script reads the whole clip before it renders. For a live stream, you would need to process the video in short chunks and add a delay of about a second.
 - **Cost grows with the clip.** It grows linearly with `--fps`, the number of questions, and the clip length, and the frame size sets the image tokens per call. See [Image Token Usage](https://docs.liquid.ai/lfm/models/d1#image-token-usage) for the formula.
 - **The sampled frames are sent to the Liquid API.** To keep footage on your machine, run an open-weight decision model such as [d1-2B](https://docs.liquid.ai/lfm/models/d1-2b) locally. It also answers `boxes` questions, but you need to replace the API call in `ask()`.
 
