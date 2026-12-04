@@ -198,7 +198,7 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 
 | Name | Description | Link |
 |------|-------------|------|
-| Structural Review on LFMs | Six expert-written structural engineering review tasks run on LFM3-1.7B and LFM2.5-24B-A2B, each answer graded item by item against an answer key | [Code](https://github.com/sabaazdn73/expert-eval-harness/tree/main/docs/edge-models-pilot) |
+| Structural Review on LFMs | Score LFMs on 24 expert-written structural engineering review tasks, item by item against an answer key, with a pilot of LFM3-1.7B and LFM2.5-24B-A2B | [Code](https://github.com/sabaazdn73/expert-eval-harness/tree/main/examples/lfm-structural-review) |
 
 ## 🕐 Technical Deep Dives
 
