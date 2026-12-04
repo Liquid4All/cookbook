@@ -194,6 +194,12 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | GalamseyWatch | Two-layer agentic Earth observation over Sentinel-2 imagery for illegal mining detection in Ghana, powered by LFM2.5-VL-450M and LFM2-2.6B | [Code](https://github.com/samadon1/GalamseyWatch) |
 | Liquid Lens | Detects water anomalies in orbit by combining fast spectral filtering with conditional LFM2.5-VL visual insights on the SimSat orbital simulator | [Code](https://github.com/LiquidLensSystems/water-vlm) |
 
+### Evaluation
+
+| Name | Description | Link |
+|------|-------------|------|
+| Structural Review on LFMs | Six expert-written structural engineering review tasks run on LFM3-1.7B and LFM2.5-24B-A2B, each answer graded item by item against an answer key | [Code](https://github.com/sabaazdn73/expert-eval-harness/tree/main/docs/edge-models-pilot) |
+
 ## 🕐 Technical Deep Dives
 
 Recorded sessions (~60 minutes) covering advanced topics and hands-on implementations.
