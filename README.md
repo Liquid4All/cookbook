@@ -147,6 +147,7 @@ Production and open-source applications that support LFM models as an inference 
 |------|-------------|------|
 | DeepCamera | Open-source AI camera system for local vision intelligence with facial recognition, person re-ID, and edge deployment on Jetson and Raspberry Pi | [Code](https://github.com/SharpAI/DeepCamera) |
 | Osaurus | Native macOS AI harness for managing agents, memory, tools, and identity locally, with support for LFM models via MLX on Apple Silicon | [Code](https://github.com/osaurus-ai/osaurus) |
+| Off Grid AI Mobile | Open-source iPhone and Android app for offline chat, vision, speech-to-text and image generation, with LFM3 1.7B and LFM3-VL 2B among its recommended on-device models via llama.cpp | [Code](https://github.com/off-grid-ai/OGAM) |
 | SelfLink   | Native iOS privacy-first journaling app | [Website](https://www.realityplay.io/selflink) |
 
 ## 🌟 Community Projects
