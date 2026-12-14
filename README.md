@@ -115,8 +115,8 @@ We recommend fine-tuning LFM3 for your specific use case to achieve the best res
 | Supervised Fine-Tuning (SFT) | [TRL](https://github.com/huggingface/trl) ([Docs](https://docs.liquid.ai/lfm/fine-tuning/trl)) | Supervised fine-tuning for LFM2.5-VL models using TRL with parameter-efficient LoRA | [Notebook](./finetuning/notebooks/sft_for_vision_language_model_with_trl.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/sft_for_vision_language_model_with_trl.ipynb) |
 | Supervised Fine-Tuning (SFT) | [Halo](https://github.com/whitecircle/halo) ([Docs](https://whitecircle.com/research/halo)) | Supervised fine-tuning for LFM2.5-VL-3B on CPPE-5 for object detection | [Notebook](./finetuning/notebooks/sft_for_vision_language_model_with_halo.ipynb) |
 | Wind Turbine Blade Inspection | [TRL](https://github.com/huggingface/trl) ([Docs](https://docs.liquid.ai/lfm/fine-tuning/trl)) | Fine-tune LFM3-VL-2B with SFT and GRPO to find and classify surface defects on wind turbine blade photos, and compare it with frontier models | [Code](./examples/wind-turbine-inspection/README.md) |
-| Satellite VLM Fine-Tuning | [leap-finetune](https://github.com/Liquid4All/leap-finetune/) | Fine-tune LFM2.5-VL-450M on satellite imagery for VQA, grounding, and captioning using Modal | [Code](./examples/satellite-vlm/README.md) |
-| Wildfire Prevention | [leap-finetune](https://github.com/Liquid4All/leap-finetune/) | Build a wildfire risk detection system using LFM2.5-VL-450M and Sentinel-2 satellite imagery, with fine-tuning and on-device inference | [Code](./examples/wildfire-prevention/README.md) |
+| Satellite VLM Fine-Tuning | [liquid-finetune](https://github.com/Liquid4All/liquid-finetune/) | Fine-tune LFM2.5-VL-450M on satellite imagery for VQA, grounding, and captioning using Modal | [Code](./examples/satellite-vlm/README.md) |
+| Wildfire Prevention | [liquid-finetune](https://github.com/Liquid4All/liquid-finetune/) | Build a wildfire risk detection system using LFM2.5-VL-450M and Sentinel-2 satellite imagery, with fine-tuning and on-device inference | [Code](./examples/wildfire-prevention/README.md) |
 | **Audio Models** | | | |
 | Supervised Fine-Tuning (SFT) for voice commands | [HF Transformers](https://github.com/huggingface/transformers) | Fine-tune LFM3-Audio-2B with LoRA to map spoken smart-home commands directly to function calls | [Notebook](./finetuning/notebooks/lfm3_audio_sft_with_transformers.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_audio_sft_with_transformers.ipynb) |
 | Supervised Fine-Tuning (SFT) for a new voice | [HF Transformers](https://github.com/huggingface/transformers) | Teach LFM3-Audio-2B a new, consistent voice by training its speech output on LJSpeech | [Notebook](./finetuning/notebooks/lfm3_audio_tts_sft_with_transformers.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Liquid4All/cookbook/blob/main/finetuning/notebooks/lfm3_audio_tts_sft_with_transformers.ipynb) |
@@ -146,6 +146,8 @@ Production and open-source applications that support LFM models as an inference 
 | Name | Description | Link |
 |------|-------------|------|
 | DeepCamera | Open-source AI camera system for local vision intelligence with facial recognition, person re-ID, and edge deployment on Jetson and Raspberry Pi | [Code](https://github.com/SharpAI/DeepCamera) |
+| LibreDB Studio | Open-source web database IDE whose agent mode runs on local models, with support for LFM models via Ollama | [Code](https://github.com/libredb/libredb-studio) |
+| Off Grid AI Mobile | Open-source iPhone and Android app for offline chat, vision and speech, shipping LFM3-VL-2B as its built-in model via llama.cpp | [Code](https://github.com/off-grid-ai/OGAM) |
 | Osaurus | Native macOS AI harness for managing agents, memory, tools, and identity locally, with support for LFM models via MLX on Apple Silicon | [Code](https://github.com/osaurus-ai/osaurus) |
 | SelfLink   | Native iOS privacy-first journaling app | [Website](https://www.realityplay.io/selflink) |
 
@@ -162,6 +164,8 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | LFM2-KoEn-Tuning | Fine-tuned LFM2 1.2B for Korean-English translation | [Code](https://github.com/gyunggyung/LFM2-KoEn-Tuning) |
 | SFT + DPO Fine-tuning | Teaching a 1.2B model to be a grumpy Italian chef: SFT + DPO fine-tuning with Unsloth | [Code](https://github.com/benitomartin/grumpy-chef-finetuning-dpo) |
 | LFM2-2.6B Mr. Tic Tac Toe | Fine-tune LFM2-2.6B with reinforcement learning to play tic-tac-toe | [Code](https://github.com/anakin87/llm-rl-environments-lil-course) |
+| LFM3-TS | LFM3-1.7B with a time-series encoder: ask about the trend, seasonality, local changes, and anomalies of a series; three-stage training recipe included | [Code](https://github.com/nardi-xhepi/lfm3-ts) |
+| Tunnel-Taught | GRPO fine-tune of LFM3-1.7B with a lattice Boltzmann wind tunnel's drag as the only reward; trained without the test cargo it places 6th of 42 designers | [Code](https://github.com/zuhalsicim/tunnel-taught) |
 
 ### Deployment
 
@@ -172,6 +176,7 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | barq-web-rag | Browser-based RAG app for document Q&A with LFM2.5-1.2B-Thinking running fully local via WebGPU | [Code](https://github.com/YASSERRMD/barq-web-rag) |
 | Tauri Plugin LEAP AI | Tauri plugin to integrate LEAP and Liquid LFMs into desktop and mobile apps | [Crate](https://crates.io/crates/tauri-plugin-leap-ai) |
 | Chat with LEAP SDK | LEAP SDK integration for React Native | [Code](https://github.com/glody007/expo-leap-sdk) |
+| lfm-tool-calls | Read every LFM tool-call format (LFM2, LFM2.5, LFM3) and get standard OpenAI tool calls, as a library or drop-in proxy | [Code](https://github.com/nicedreamzapp/lfm-tool-calls) |
 
 ### End-to-End Projects
 
