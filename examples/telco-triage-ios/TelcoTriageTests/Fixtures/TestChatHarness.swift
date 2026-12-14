@@ -35,8 +35,12 @@ final class TestChatHarness {
     init(
         kb: KnowledgeBase = .loadFromBundle(),
         profile: CustomerProfile = .demo,
-        useFastGroundedQA: Bool = false,
-        decisionEngine: (any TelcoDecisionEngine)? = nil
+        useSimulatorFastGroundedQA: Bool = false,
+        conversationState: ConversationState? = nil,
+        telcoDispatcher: TelcoChatDispatcher? = nil,
+        telcoUnderstandingClassifier: TelcoSharedUnderstandingClassifying? = nil,
+        understandingClassifier: QueryUnderstandingClassifying? = nil,
+        relationalStrategy: RelationalHeadsStrategy? = nil
     ) {
         self.knowledgeBase = kb
         let pii = PIIAnalyzer()
@@ -46,7 +50,7 @@ final class TestChatHarness {
         let provider = LFMChatProvider(backend: backend)
         let context = CustomerContext(profile: profile)
         self.customerContext = context
-        let registry = ToolRegistry.default(customerContext: context)
+        let registry = ToolRegistry.demoDefault(customerContext: context)
         let ledger = TokenLedger()
         self.tokenLedger = ledger
         let stats = SessionStats()
@@ -72,7 +76,6 @@ final class TestChatHarness {
         self.kbExtractor = kbExtractor
 
         self.vm = ChatViewModel(
-            decisionEngine: decisionEngine,
             chatModeRouter: modeRouter,
             kbExtractor: kbExtractor,
             provider: provider,
@@ -86,7 +89,12 @@ final class TestChatHarness {
             nbaEngine: nba,
             toolSelector: tool,
             toolExecutor: executor,
-            useFastGroundedQA: useFastGroundedQA,
+            telcoDispatcher: telcoDispatcher,
+            telcoUnderstandingClassifier: telcoUnderstandingClassifier,
+            understandingClassifier: understandingClassifier,
+            relationalStrategy: relationalStrategy,
+            conversationState: conversationState,
+            useSimulatorFastGroundedQA: useSimulatorFastGroundedQA,
             welcomeGreetingProvider: { "Welcome" }
         )
     }

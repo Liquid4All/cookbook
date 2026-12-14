@@ -32,7 +32,6 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "21"
     CODE_SIGN_STYLE: Automatic
-    SWIFT_OBJC_BRIDGING_HEADER: TelcoTriage/Core/Voice/AudioTapInstallerBridge.h
     # LeapSDK's simulator dylibs are built with an iOS 18.5 simulator
     # deployment target. Keep physical devices on iOS 17.0, but avoid
     # simulator linker mismatches in Xcode by raising only simulator builds.
@@ -43,9 +42,17 @@ targets:
     type: application
     platform: iOS
     sources:
-      # Ship local GGUFs in the app bundle at `Resources/Models/` after
-      # running bootstrap-models.sh. The cookbook keeps those large files
-      # out of git.
+      # Ship the current Telco Triage runtime pack after running
+      # bootstrap-models.sh:
+      # - LFM2.5-350M base
+      # - telco-shared-clf-v1 support-understanding adapter
+      # - telco-turn-relation-v4 stateful follow-up classifier
+      # - telco-tool-selector-v3 action helper for ambiguous tool args
+      # - telco-dialogue-repair-v4 bounded repair verbalizer
+      #
+      # Large GGUFs stay out of git. The customer path is relation +
+      # shared heads + BM25 RAG + deterministic composer; legacy Stage B,
+      # ColBERT, and old router adapters are not part of the normal bundle.
       - path: TelcoTriage
       - path: Packages/LFMEngine/Sources/LFMEngine
         name: LFMEngine
@@ -91,7 +98,30 @@ targets:
     type: bundle.unit-test
     platform: iOS
     sources:
-      - TelcoTriageTests
+      # Customer-facing cookbook tests: keep the suite focused on the
+      # architecture that actually ships in this example. The source app
+      # still contains some disabled research scaffolding for historical
+      # comparison, but the cookbook validation contract is one shared
+      # LFM understanding pass + BM25 hierarchy RAG + policy/composer +
+      # bounded dialogue-repair verbalization.
+      - TelcoTriageTests/AnswerComposerTests.swift
+      - TelcoTriageTests/BM25HierarchyRetrieverSwiftParityTests.swift
+      - TelcoTriageTests/ChatViewModelIntegrationTests.swift
+      - TelcoTriageTests/ConversationRecoveryTests.swift
+      - TelcoTriageTests/ConversationStateTests.swift
+      - TelcoTriageTests/MultiTurnHeuristicsTests.swift
+      - TelcoTriageTests/MultiTurnIntegrationTests.swift
+      - TelcoTriageTests/MultiTurnRetrievalAugmentationTests.swift
+      - TelcoTriageTests/PhoneFlowValidationTests.swift
+      - TelcoTriageTests/TelcoDialogueBlackboardTests.swift
+      - TelcoTriageTests/TelcoPolicyEngineTests.swift
+      - TelcoTriageTests/TelcoStateOperationResolverTests.swift
+      - TelcoTriageTests/TelcoSupportSessionTests.swift
+      - TelcoTriageTests/ToolExecutorTests.swift
+      - TelcoTriageTests/TelcoDispatcherComposerPathTests.swift
+      - TelcoTriageTests/Fixtures/ScriptedBackend.swift
+      - TelcoTriageTests/Fixtures/TestChatHarness.swift
+      - TelcoTriageTests/Fixtures/retriever_parity_v1.json
     dependencies:
       - target: TelcoTriage
     settings:

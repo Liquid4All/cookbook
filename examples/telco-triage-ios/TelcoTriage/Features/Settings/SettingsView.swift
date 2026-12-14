@@ -40,10 +40,21 @@ struct SettingsView: View {
     }
 
     private var kbSection: some View {
-        Section(header: Text("Knowledge base")) {
-            LabeledContent("Version", value: appState.knowledgeBase.version)
-            LabeledContent("Entries", value: "\(appState.knowledgeBase.entries.count)")
-            Text("Drop a newer `knowledge-base.json` into the app's Documents directory and relaunch to use it without rebuilding.")
+        Section(header: Text("Local AI runtime")) {
+            LabeledContent("Status", value: appState.ragStatus.isLive ? "Live" : "Degraded")
+            LabeledContent("Understanding", value: "LFM2.5-350M shared pass")
+            LabeledContent("Policy", value: "9 heads + thresholds")
+            LabeledContent("Corpus", value: "rag-units-v1.json")
+            LabeledContent(
+                "Units",
+                value: appState.ragStatus.corpusUnitCount.map(String.init) ?? "—"
+            )
+            LabeledContent("Retriever", value: "BM25 hierarchy")
+            LabeledContent("Answer layer", value: "Composer + V4 repair")
+            if let reason = appState.ragStatus.degradedReason {
+                LabeledContent("Reason", value: reason)
+            }
+            Text("Normal demo turns use one LFM2.5-350M forward pass for route, tool, cloud, handoff, safety, and transcript signals. BM25 retrieves canonical support units; deterministic policy owns links, citations, and confirmation. V4 verbalizes bounded multi-turn repair wording when bundled. Slot value extraction is TBD.")
                 .font(.caption).foregroundStyle(brand.textSecondary)
         }
     }
@@ -51,28 +62,57 @@ struct SettingsView: View {
     @ViewBuilder
     private var modelsSection: some View {
         if appState.appMode == .engineering {
-            Section(header: Text("On-device models")) {
+            Section(header: Text("Active on-device artifacts")) {
                 LabeledContent("Base", value: TelcoModelBundle.baseModelName)
-                LabeledContent("Decision heads", value: TelcoModelBundle.sharedClfAdapterPath() == nil ? "paired adapters" : TelcoModelBundle.sharedClfAdapterName)
-                LabeledContent("Chat router", value: Self.chatRouterLabel)
-                LabeledContent("Tool selector", value: Self.toolSelectorLabel)
-                LabeledContent("KB extractor", value: TelcoModelBundle.kbExtractorAdapterName)
-                Text("Simple support decisions run on-device. Complex requests can be handed to an existing cloud AI stack after privacy review.")
+                LabeledContent(
+                    "Understanding adapter",
+                    value: TelcoModelBundle.adr015TelcoStackBundled()
+                        ? TelcoModelBundle.sharedClfAdapterName
+                        : "not bundled"
+                )
+                LabeledContent("Classifier heads", value: "9 packaged heads")
+                LabeledContent("Tool policy", value: "required_tool head + registry")
+                LabeledContent(
+                    "Repair verbalizer",
+                    value: TelcoModelBundle.dialogueRepairV4AdapterPath() == nil
+                        ? "not bundled"
+                        : TelcoModelBundle.dialogueRepairV4AdapterName
+                )
+                LabeledContent("Slot values", value: "TBD")
+                Text("Customer Q&A does not run the legacy chat router, ColBERT, or Stage B generator. Supported actions are gated by the shared `required_tool` head, canonical RAG unit affordance, ToolRegistry, and confirmation policy. V4 can only rewrite response text; it cannot change route, source, handoff, or tool execution.")
+                    .font(.caption).foregroundStyle(brand.textSecondary)
+            }
+
+            Section(header: Text("Legacy / evaluation artifacts")) {
+                LabeledContent(
+                    "Chat router",
+                    value: inactiveArtifactStatus(
+                        name: TelcoModelBundle.chatModeRouterAdapterName,
+                        path: TelcoModelBundle.chatModeRouterAdapterPath()
+                    )
+                )
+                LabeledContent(
+                    "Tool selector LoRA",
+                    value: inactiveArtifactStatus(
+                        name: TelcoModelBundle.toolAdapterName,
+                        path: TelcoModelBundle.toolAdapterPath()
+                    )
+                )
+                NavigationLink {
+                    TelcoRAGTestView()
+                } label: {
+                    LabeledContent(
+                        "Stage B generator",
+                        value: TelcoModelBundle.telcoStageBGeneratorPath() == nil
+                            ? "not bundled"
+                            : TelcoModelBundle.telcoStageBGeneratorName
+                    )
+                }
+                .disabled(TelcoModelBundle.telcoStageBGeneratorPath() == nil)
+                Text("These artifacts are kept only for degraded-build compatibility or offline evaluation. They are not invoked by the normal Telco Triage customer/demo answer path.")
                     .font(.caption).foregroundStyle(brand.textSecondary)
             }
         }
-    }
-
-    private static var chatRouterLabel: String {
-        TelcoModelBundle.pairedClassifierStackBundled()
-            ? "\(TelcoModelBundle.chatModeClfAdapterName) + head"
-            : TelcoModelBundle.chatModeRouterAdapterName
-    }
-
-    private static var toolSelectorLabel: String {
-        TelcoModelBundle.pairedClassifierStackBundled()
-            ? "\(TelcoModelBundle.toolSelectorClfAdapterName) + head"
-            : TelcoModelBundle.toolAdapterName
     }
 
     @ViewBuilder
@@ -91,7 +131,7 @@ struct SettingsView: View {
         Section(header: Text("About")) {
             LabeledContent("Build", value: "\(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "0.0.0") (\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "0"))")
             LabeledContent("App", value: "\(brand.appName) \(brand.appSubtitle)")
-            Text("Generic telco support assistant demo running LFM2.5-350M-Base with multi-head triage, local Q&A, voice-ready input, and cloud handoff for complex cases.")
+            Text("Liquid Telco Triage runs LFM2.5-350M on-device for routing, safe action decisions, and private support flows. Grounded Q&A uses BM25 composer RAG over canonical support units with explicit confirmation before supported actions.")
                 .font(.caption).foregroundStyle(brand.textSecondary)
         }
     }
@@ -99,5 +139,9 @@ struct SettingsView: View {
     private func resetSession() {
         appState.tokenLedger.reset()
         appState.sessionStats.reset()
+    }
+
+    private func inactiveArtifactStatus(name: String, path: String?) -> String {
+        path == nil ? "not bundled" : "\(name) · inactive"
     }
 }

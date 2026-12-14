@@ -233,13 +233,13 @@ final class ToolExecutorTests: XCTestCase {
 
     // MARK: - Summary LFM failure
 
-    func test_execute_summaryBackendThrows_surfacesSummaryFailed() async {
+    func test_execute_summaryBackendThrows_fallsBackToToolHumanSummary() async throws {
         let backend = RecordingBackend(response: "", shouldThrow: true)
         let provider = LFMChatProvider(backend: backend)
         let tool = FakeTool(outcome: .success(ToolResult(
             toolID: "reboot-extender",
             status: .success,
-            humanSummary: "ok",
+            humanSummary: "Reboot started.",
             latencyMS: 1
         )))
         let executor = ToolExecutor(chatProvider: provider)
@@ -256,14 +256,12 @@ final class ToolExecutorTests: XCTestCase {
             isDestructive: true
         )
 
-        do {
-            _ = try await executor.execute(tool: tool, decision: decision)
-            XCTFail("Expected ExecutorError.summaryFailed")
-        } catch let err as ToolExecutor.ExecutorError {
-            if case .summaryFailed = err { return }
-            XCTFail("Wrong ExecutorError case: \(err)")
-        } catch {
-            XCTFail("Wrong error type: \(error)")
-        }
+        let outcome = try await executor.execute(tool: tool, decision: decision)
+
+        XCTAssertEqual(outcome.assistantText, "Reboot started.")
+        XCTAssertEqual(outcome.toolResult.status, .success)
+        XCTAssertEqual(outcome.summaryLatencyMS, 0)
+        XCTAssertEqual(outcome.inputTokens, 0)
+        XCTAssertEqual(outcome.outputTokens, 0)
     }
 }
