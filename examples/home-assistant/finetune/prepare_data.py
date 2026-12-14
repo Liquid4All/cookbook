@@ -55,7 +55,7 @@ def convert_messages(messages: list[dict]) -> list[dict]:
     for msg in messages:
         converted = convert_assistant_message(msg)
         result.append(converted)
-        # leap-finetune requires a role='tool' response after every tool call
+        # liquid-finetune requires a role='tool' response after every tool call
         if converted.get("role") == "assistant" and "<|tool_call_start|>" in (converted.get("content") or ""):
             result.append({"role": "tool", "content": "OK"})
     return result
@@ -129,7 +129,7 @@ def main() -> None:
     save_jsonl(train, OUTPUT_DIR / "train.jsonl")
     save_jsonl(eval_, OUTPUT_DIR / "eval.jsonl")
 
-    print(f"\nUploading to HuggingFace Hub as '{REPO_ID_LFM2}'...")
+    print(f"\nUploading to Hugging Face Hub as '{REPO_ID_LFM2}'...")
     ds = DatasetDict(
         {
             "train": Dataset.from_list(train),
