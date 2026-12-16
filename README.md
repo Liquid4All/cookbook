@@ -177,6 +177,8 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | Tauri Plugin LEAP AI | Tauri plugin to integrate LEAP and Liquid LFMs into desktop and mobile apps | [Crate](https://crates.io/crates/tauri-plugin-leap-ai) |
 | Chat with LEAP SDK | LEAP SDK integration for React Native | [Code](https://github.com/glody007/expo-leap-sdk) |
 | lfm-tool-calls | Read every LFM tool-call format (LFM2, LFM2.5, LFM3) and get standard OpenAI tool calls, as a library or drop-in proxy | [Code](https://github.com/nicedreamzapp/lfm-tool-calls) |
+| LFM2 Math on Web | Run LFM2-350M-Math reasoning model locally in the browser via WebGPU and Transformers.js | [Code](https://github.com/sitammeur/lfm2-math-web) |
+| LFM2 Translate on Web | Run LFM2-350M-ENJP-MT English↔Japanese translation model locally in the browser via WebGPU and Transformers.js | [Code](https://github.com/sitammeur/lfm2-translate-web) |
 
 ### End-to-End Projects
 
