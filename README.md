@@ -168,6 +168,7 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | Tunnel-Taught | GRPO fine-tune of LFM3-1.7B with a lattice Boltzmann wind tunnel's drag as the only reward; trained without the test cargo it places 6th of 42 designers | [Code](https://github.com/zuhalsicim/tunnel-taught) |
 | LFM3-1.7B on AMD RDNA1 | LoRA/QLoRA fine-tuning of LFM3-1.7B on an 8 GB AMD RDNA1 GPU (RX 5700 XT): fp16/NaN root cause, smoke tests, and measured VRAM | [Code](https://github.com/Kissshot-2003/lfm3-rdna1-finetuning) |
 | Tool-Call SFT Agent | Fine-tune LFM3-1.7B to emit native tool calls for a long-running autonomous agent loop, with synthetic data generation and QLoRA on an 8 GB GPU | [Code](https://github.com/Kissshot-2003/lfm3-toolcall-agent-sft) |
+| LFM3-1.7B-BR | Brazilian Portuguese post-train of LFM3-1.7B (SFT → on-policy distillation → DPO → GRPO) that cuts the non-thinking `</think>` leak (ASSIN 2: 1.3 → 91.3), with a notebook that runs every stage in miniature | [Code](https://github.com/fabriciocarraro/LFM3-1.7B-BR) \| [Model](https://huggingface.co/fabriciocarraro/LFM3-1.7B-BR) |
 
 ### Deployment
 
