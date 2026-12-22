@@ -168,6 +168,7 @@ Open-source projects built by the community showcasing LFMs with real use cases.
 | Tunnel-Taught | GRPO fine-tune of LFM3-1.7B with a lattice Boltzmann wind tunnel's drag as the only reward; trained without the test cargo it places 6th of 42 designers | [Code](https://github.com/zuhalsicim/tunnel-taught) |
 | LFM3-1.7B on AMD RDNA1 | LoRA/QLoRA fine-tuning of LFM3-1.7B on an 8 GB AMD RDNA1 GPU (RX 5700 XT): fp16/NaN root cause, smoke tests, and measured VRAM | [Code](https://github.com/Kissshot-2003/lfm3-rdna1-finetuning) |
 | Tool-Call SFT Agent | Fine-tune LFM3-1.7B to emit native tool calls for a long-running autonomous agent loop, with synthetic data generation and QLoRA on an 8 GB GPU | [Code](https://github.com/Kissshot-2003/lfm3-toolcall-agent-sft) |
+| SinricPro Voice Assistant | LoRA-finetuned LFM3-Audio-2B that turns speech into smart-home tool calls (GGUF included) | [Model](https://huggingface.co/sinricpro/sinricpro-voice-assistant-3.3-2b) |
 
 ### Deployment
 
